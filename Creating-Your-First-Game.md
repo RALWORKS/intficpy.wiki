@@ -57,17 +57,17 @@ See examples for how to define Actors, Surfaces, Containers, and Clothing.
 # 9. Custom Functions
 Game creators can embed custom functions inside any text that's printed during the game. This could be used to randomize descriptions, respond to an item being seen for the first time, etc. To create such a function, first create a Python function, with a single argument app, then add it to parser.inline.functions:<br>
 `def test2(app):`<br>
-`	return "You blink. "`<br>
+`&nbsp;&nbsp; return "You blink. "`<br>
 <br>
 `parser.inline.functions["test2"] = test2`<br>
 Return values should be strings to print.
 # 10. Run Every Turn
 Game creators can also have functions run every turn. This could be used to count turns, describe weather and atmosphere, etc. To create such a function, create a Python function with a single argument app, then add it to parser.daemons. <br>
 `def windFunc(app):`<br>
-`	p = random.randint(1,7)`<br>
-`	if p>6:`<br>
-`		a.newBox(1) # creates a new textbox with style 1` <br>
-`		a.printToGUI("The wind whistles against the shack.")`<br>
+`&nbsp;&nbsp; p = random.randint(1,7)`<br>
+`&nbsp;&nbsp; if p>6:`<br>
+`&nbsp;&nbsp;&nbsp;&nbsp; app.newBox(1) # creates a new textbox with style 1` <br>
+`&nbsp;&nbsp;&nbsp;&nbsp; app.printToGUI("The wind whistles against the shack.")`<br>
 
 `parser.daemons.add(windFunc)`
 
