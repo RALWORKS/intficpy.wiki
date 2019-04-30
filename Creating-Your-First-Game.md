@@ -32,8 +32,8 @@ At the bottom of your file, add the following lines to create the main screen, a
 
 # 4. Creating the First Room
 Create an instance of IntFicPy's Room class with the following syntax:<br>
-`room_name = Room("Room Title", "Description to print when the player arrives in the room.")`
-7. Creating the Player Character
+`room_name = Room("Room Title", "Description to print when the player arrives in the room.")`<br>
+# 5. Creating the Player Character
 Create a player in the room like so:<br>
 `me = Player(room_name)`<br>
 If you choose to use a variable name other than 'me', make sure to modify the argument passed to gui.App in step 3.
