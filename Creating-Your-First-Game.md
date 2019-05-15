@@ -50,7 +50,7 @@ room_name.addThing(me)
 If you choose to use a variable name other than 'me', make sure to modify the argument passed to gui.App in step 3.
 
 # 6. Creating Items
-**Warning: Do not create new items or rooms inside of loops, conditional statements, or functions as this will break the save/load system. Placing items in a room through room_name.addThing(item_name) such constructs is permissible. IntFicPy supports dynamic creation of identical items through item_name.copyThing(). This should be safe to use pretty much anywhere.**<br>
+**Warning: Do not create new items or rooms inside of loops, conditional statements, or functions as this will break the save/load system. Placing items in a room through room_name.addThing(item_name) in such constructs is permissible. IntFicPy supports dynamic creation of identical items through item_name.copyThing(). This should be safe to use pretty much anywhere.**<br><br>
 Create items for the Room using the Thing class.<br>
 ```python
 thing_name = Thing("noun")
