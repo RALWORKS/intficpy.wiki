@@ -13,8 +13,7 @@ import sys
 from PyQt5.QtWidgets import QApplication
 from intficpy.room import Room
 from intficpy.thing import Thing, Surface, Container, Clothing
-from intficpy.player import Player
-import intficpy.actor as actor
+from intficpy.actor import Actor, Player
 import intficpy.parser as parser
 import intficpy.gui as gui
 ```
@@ -44,12 +43,14 @@ room_name = Room("Room Title", "Description to print when the player arrives in 
 # 5. Creating the Player Character
 Create a player in the room like so:<br>
 ```python
-me = Player(room_name)
+me = Player("name")
+me.setPlayer()
+room_name.addThing(me)
 ```
 If you choose to use a variable name other than 'me', make sure to modify the argument passed to gui.App in step 3.
 
 # 6. Creating Items
-**Warning: Do not create items or rooms inside of loops, conditional statements, or functions as this will break the save/load system. Placing items in a room inside of such constructs is permissible. Support for dynamically created identical items is coming soon.**<br>
+**Warning: Do not create new items or rooms inside of loops, conditional statements, or functions as this will break the save/load system. Placing items in a room through room_name.addThing(item_name) such constructs is permissible. IntFicPy supports dynamic creation of identical items through item_name.copyThing(). This should be safe to use pretty much anywhere.**<br>
 Create items for the Room using the Thing class.<br>
 ```python
 thing_name = Thing("noun")
