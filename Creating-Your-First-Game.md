@@ -18,11 +18,11 @@ import intficpy.parser as parser
 import intficpy.gui as gui
 ```
 
-
 # 3. Creating the GUI Application
-To create to GUI application, add the following code below your imports:<br>
+To create to GUI application, and set your main file, add the following code below your imports:<br>
 ```python
 app = QApplication(sys.argv)
+gui.Prelim(__name__)
 ```
 
 At the bottom of your file, add the following lines to create the main screen, and start the application.<br>
@@ -80,7 +80,8 @@ def somefunc():
   return "hello"
 app.printToGUI("Say <<somefunc()>>")
 ```
-Return values should be strings to print.
+Prints "Say hello" to the GUI<br>
+**NOTE: do not pass non-object variables as arguments. You can usually create an object with a property for this.**<br>
 # 10. Run Every Turn
 Game creators can also have functions run every turn. This could be used to count turns, describe weather and atmosphere, etc. To create such a function, create a Python function with a single argument app, then add it to parser.daemons. <br>
 ```python
