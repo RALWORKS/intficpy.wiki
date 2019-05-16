@@ -73,12 +73,12 @@ beach2.west = forest7
 Make sure to set the direction property AFTER the definition of BOTH rooms.
 # 8. Actors, and Other Thing Subclasses
 See examples for how to define Actors, Surfaces, Containers, and Clothing.
-# 9. Custom Functions
-Game creators can embed custom functions inside any text that's printed during the game. This could be used to randomize descriptions, respond to an item being seen for the first time, etc. To create such a function, first create a Python function, with a single argument app, then add it to parser.inline.functions:<br>
+# 9. Inline Functions
+Game creators can embed functions inside any text that's printed during the game. This could be used to randomize descriptions, respond to an item being seen for the first time, etc. If the return value is a string, it will be printed.
 ```python
-def test2(app):
-  return "You blink. "
-parser.inline.functions["test2"] = test2
+def somefunc():
+  return "hello"
+app.printToGUI("Say <<somefunc()>>")
 ```
 Return values should be strings to print.
 # 10. Run Every Turn
